@@ -1,69 +1,156 @@
-# 💎 Millionaire Watch - Luxury Watch E-commerce Platform
+<div align="center">
 
-A premium full-stack e-commerce platform for luxury watches featuring brands like Richard Mille, Patek Philippe, and Rolex. Built with modern web technologies and a sleek, dark luxury aesthetic.
+# 💎 MILLIONAIRE WATCH
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Node](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)
-![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?logo=mongodb&logoColor=white)
+### *Premium Luxury Watch E-commerce Platform*
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-gold.svg)](https://opensource.org/licenses/MIT)
+[![Node.js](https://img.shields.io/badge/Node.js-18+-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://reactjs.org/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Latest-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![Express.js](https://img.shields.io/badge/Express.js-5+-000000?logo=express&logoColor=white)](https://expressjs.com/)
+
+*Experience the epitome of luxury with our curated collection of Richard Mille, Patek Philippe, and Rolex timepieces*
+
+[🚀 Live Demo](#-installation) • [📖 Documentation](#-documentation) • [✨ Features](#-features) • [🛠️ Tech Stack](#️-tech-stack)
+
+---
+
+</div>
+
+## 🌟 Overview
+
+**Millionaire Watch** is a full-stack luxury e-commerce platform designed for high-end watch enthusiasts. Built with modern web technologies, it features a stunning dark luxury aesthetic with glassmorphism effects, smooth animations, and an intuitive user experience.
+
+<div align="center">
+
+### 🎯 Perfect For
+
+| Luxury Retailers | Watch Collectors | E-commerce Startups |
+|:---:|:---:|:---:|
+| 🏪 | ⌚ | 🚀 |
+
+</div>
+
+---
 
 ## ✨ Features
 
-### Customer Features
-- 🏠 **Elegant Homepage** - Stunning hero section with luxury watch imagery
-- 🔍 **Product Browsing** - Browse watches by category (Richard Mille, Patek Philippe, Rolex)
-- ⭐ **Trending Products** - Showcase of trending luxury timepieces
-- ❤️ **Wishlist** - Save favorite watches for later
-- 💬 **WhatsApp Integration** - Direct enquiry via WhatsApp
-- 📱 **Responsive Design** - Optimized for all devices
+<table>
+<tr>
+<td width="50%">
 
-### Admin Features
-- 🔐 **Secure Authentication** - JWT-based admin login
-- 📊 **Dashboard** - Overview of products and inventory value
-- ➕ **Product Management** - Add, edit, and delete products
-- 🖼️ **Image Upload** - Base64 image handling (up to 5MB)
-- 🏷️ **Category Management** - Organize products by luxury brands
-- 🔥 **Trending Toggle** - Mark products as trending
+### 👥 **Customer Experience**
+
+- 🏠 **Stunning Homepage**
+  - Hero section with luxury imagery
+  - Smooth scroll animations
+  - Premium dark theme
+
+- 🔍 **Smart Browsing**
+  - Category filtering
+  - Search functionality
+  - Trending products showcase
+
+- ❤️ **Wishlist System**
+  - Save favorite watches
+  - Persistent storage
+  - Real-time count updates
+
+- 💬 **WhatsApp Integration**
+  - Direct enquiries
+  - Quick customer support
+  - Business integration ready
+
+</td>
+<td width="50%">
+
+### 🔐 **Admin Dashboard**
+
+- 📊 **Analytics Overview**
+  - Total products count
+  - Inventory value tracking
+  - Sales insights
+
+- ➕ **Product Management**
+  - Add/Edit/Delete products
+  - Image upload (Base64)
+  - Category organization
+
+- 🏷️ **Advanced Features**
+  - Trending toggle
+  - Price management
+  - Description editor
+
+- 🔒 **Security**
+  - JWT authentication
+  - Protected routes
+  - Role-based access
+
+</td>
+</tr>
+</table>
+
+---
 
 ## 🛠️ Tech Stack
 
+<div align="center">
+
 ### Frontend
-- **React 19** - Modern UI library
-- **React Router DOM** - Client-side routing
-- **Axios** - HTTP client
-- **Lucide React** - Beautiful icons
-- **Vite** - Lightning-fast build tool
+![React](https://img.shields.io/badge/React-19.2.0-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-7.2.4-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![React Router](https://img.shields.io/badge/React_Router-7.9.6-CA4245?style=for-the-badge&logo=react-router&logoColor=white)
+![Axios](https://img.shields.io/badge/Axios-1.13.2-5A29E4?style=for-the-badge&logo=axios&logoColor=white)
 
 ### Backend
-- **Node.js** - JavaScript runtime
-- **Express.js** - Web framework
-- **MongoDB** - NoSQL database
-- **Mongoose** - MongoDB ODM
-- **JWT** - Authentication
-- **bcryptjs** - Password hashing
-- **Express Validator** - Input validation
+![Node.js](https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge&logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express-5.2.1-000000?style=for-the-badge&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-9.0.0-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-9.0.3-000000?style=for-the-badge&logo=json-web-tokens&logoColor=white)
 
-## 📦 Installation
+</div>
+
+---
+
+## 🚀 Installation
 
 ### Prerequisites
-- Node.js (v18 or higher)
-- MongoDB (running locally or remote connection)
-- npm or yarn
 
-### 1. Clone the Repository
+```bash
+✓ Node.js (v18 or higher)
+✓ MongoDB (local or remote)
+✓ npm or yarn
+```
+
+### Quick Start
+
+<details>
+<summary><b>📦 Step 1: Clone Repository</b></summary>
+
 ```bash
 git clone https://github.com/ashiii2121/millenium.git
 cd millenium
 ```
 
-### 2. Backend Setup
+</details>
+
+<details>
+<summary><b>⚙️ Step 2: Backend Setup</b></summary>
+
 ```bash
+# Navigate to server directory
 cd server
+
+# Install dependencies
 npm install
 
-# Create .env file
-echo "PORT=5000" > .env
-echo "MONGODB_URI=mongodb://127.0.0.1:27017/watchstore" >> .env
-echo "JWT_SECRET=your-super-secret-jwt-key-change-this-in-production-min-32-chars" >> .env
+# Create environment file
+cat > .env << EOF
+PORT=5000
+MONGODB_URI=mongodb://127.0.0.1:27017/watchstore
+JWT_SECRET=your-super-secret-jwt-key-change-this-in-production-min-32-chars
+EOF
 
 # Create admin user
 node createAdmin.js
@@ -72,97 +159,193 @@ node createAdmin.js
 npm run dev
 ```
 
-### 3. Frontend Setup
+✅ Backend running on `http://localhost:5000`
+
+</details>
+
+<details>
+<summary><b>🎨 Step 3: Frontend Setup</b></summary>
+
 ```bash
+# Navigate to client directory
 cd ../client
+
+# Install dependencies
 npm install
 
-# Update WhatsApp number (optional)
-# Edit src/config/whatsapp.js with your WhatsApp Business number
+# (Optional) Update WhatsApp number
+# Edit src/config/whatsapp.js
 
 # Start frontend server
 npm run dev
 ```
 
-## 🚀 Usage
+✅ Frontend running on `http://localhost:5173`
 
-### Access the Application
-- **Frontend**: http://localhost:5173
-- **Backend API**: http://localhost:5000
-- **Admin Login**: http://localhost:5173/admin/login
+</details>
 
-### Default Admin Credentials
+---
+
+## 🎯 Usage
+
+<div align="center">
+
+### 🔗 Access Points
+
+| Service | URL | Description |
+|---------|-----|-------------|
+| 🌐 **Frontend** | `http://localhost:5173` | Main application |
+| 🔌 **Backend API** | `http://localhost:5000` | REST API |
+| 🔐 **Admin Panel** | `http://localhost:5173/admin/login` | Dashboard access |
+
+### 👤 Default Credentials
+
 ```
 Username: admin
 Password: admin123
 ```
 
-⚠️ **Important**: Change these credentials in production!
+⚠️ **Security Notice**: Change these credentials in production!
+
+</div>
+
+---
 
 ## 📁 Project Structure
 
 ```
 millenium/
-├── client/                 # Frontend React application
+│
+├── 📱 client/                    # React Frontend
 │   ├── src/
-│   │   ├── components/    # Reusable components
-│   │   ├── pages/         # Page components
-│   │   ├── config/        # Configuration files
-│   │   └── App.jsx        # Main app component
-│   ├── public/            # Static assets
+│   │   ├── components/          # Reusable UI components
+│   │   │   ├── Navbar.jsx       # Navigation bar
+│   │   │   ├── ProductCard.jsx  # Product display card
+│   │   │   └── Footer.jsx       # Footer component
+│   │   │
+│   │   ├── pages/               # Page components
+│   │   │   ├── Home.jsx         # Landing page
+│   │   │   ├── Category.jsx     # Category view
+│   │   │   ├── Wishlist.jsx     # Wishlist page
+│   │   │   ├── AdminLogin.jsx   # Admin authentication
+│   │   │   ├── AdminDashboard.jsx
+│   │   │   ├── AdminProductList.jsx
+│   │   │   ├── AdminAddProduct.jsx
+│   │   │   └── AdminEditProduct.jsx
+│   │   │
+│   │   ├── config/              # Configuration
+│   │   │   ├── api.js           # Axios instance
+│   │   │   └── whatsapp.js      # WhatsApp config
+│   │   │
+│   │   ├── App.jsx              # Main app component
+│   │   └── main.jsx             # Entry point
+│   │
+│   ├── public/                  # Static assets
+│   ├── index.html
 │   └── package.json
 │
-├── server/                # Backend Node.js application
-│   ├── models/           # MongoDB models
-│   ├── routes/           # API routes
-│   ├── middleware/       # Custom middleware
-│   ├── index.js          # Server entry point
+├── 🔧 server/                    # Node.js Backend
+│   ├── models/                  # MongoDB models
+│   │   ├── Product.js           # Product schema
+│   │   └── User.js              # User schema
+│   │
+│   ├── routes/                  # API routes
+│   │   ├── products.js          # Product endpoints
+│   │   └── auth.js              # Auth endpoints
+│   │
+│   ├── middleware/              # Custom middleware
+│   │   └── auth.js              # JWT verification
+│   │
+│   ├── index.js                 # Server entry point
+│   ├── createAdmin.js           # Admin creation script
+│   ├── cleanupProducts.js       # DB cleanup utility
+│   ├── addDummyProducts.js      # Sample data script
 │   └── package.json
 │
-└── README.md
+├── 📄 Documentation
+│   ├── README.md                # This file
+│   ├── SETUP.md                 # Setup guide
+│   ├── LOGIN_CREDENTIALS.md     # Access info
+│   ├── ERRORS_FIXED.md          # Bug fixes log
+│   └── TODO.md                  # Future features
+│
+└── .gitignore
 ```
 
-## 🔌 API Endpoints
+---
 
-### Authentication
-- `POST /api/auth/register` - Register new user
-- `POST /api/auth/login` - Login user
+## 🔌 API Documentation
 
-### Products
-- `GET /api/products` - Get all products
-- `GET /api/products/:id` - Get single product
-- `GET /api/products/category/:category` - Get products by category
-- `GET /api/products/trending` - Get trending products
-- `POST /api/products` - Add product (Admin only)
-- `PUT /api/products/:id` - Update product (Admin only)
-- `DELETE /api/products/:id` - Delete product (Admin only)
+### 🔐 Authentication Endpoints
 
-## 🎨 Design Features
+| Method | Endpoint | Description | Auth Required |
+|--------|----------|-------------|---------------|
+| `POST` | `/api/auth/register` | Register new user | ❌ |
+| `POST` | `/api/auth/login` | User login | ❌ |
 
-- **Dark Luxury Theme** - Premium black and gold color scheme
-- **Glassmorphism Effects** - Modern frosted glass UI elements
-- **Smooth Animations** - Micro-interactions for better UX
-- **Gradient Accents** - Vibrant gold gradients
-- **Responsive Layout** - Mobile-first design approach
+### 📦 Product Endpoints
+
+| Method | Endpoint | Description | Auth Required |
+|--------|----------|-------------|---------------|
+| `GET` | `/api/products` | Get all products | ❌ |
+| `GET` | `/api/products/:id` | Get single product | ❌ |
+| `GET` | `/api/products/category/:category` | Get by category | ❌ |
+| `GET` | `/api/products/trending` | Get trending products | ❌ |
+| `POST` | `/api/products` | Add new product | ✅ Admin |
+| `PUT` | `/api/products/:id` | Update product | ✅ Admin |
+| `DELETE` | `/api/products/:id` | Delete product | ✅ Admin |
+
+---
+
+## 🎨 Design Philosophy
+
+<div align="center">
+
+### Color Palette
+
+| Color | Hex | Usage |
+|-------|-----|-------|
+| 🖤 **Primary Black** | `#0a0a0a` | Background |
+| ⚫ **Secondary Black** | `#1a1a1a` | Cards & Containers |
+| 🟡 **Accent Gold** | `#d4af37` | Highlights & CTAs |
+| ⚪ **Text Light** | `#e0e0e0` | Primary Text |
+| 🔘 **Text Muted** | `#888888` | Secondary Text |
+
+### Design Features
+
+- ✨ **Glassmorphism** - Frosted glass effects
+- 🌊 **Smooth Animations** - 60fps transitions
+- 📱 **Mobile-First** - Responsive on all devices
+- 🎭 **Dark Theme** - Premium luxury aesthetic
+- 🎨 **Gold Gradients** - Vibrant accent colors
+
+</div>
+
+---
 
 ## 🔒 Security Features
 
-- ✅ JWT-based authentication
-- ✅ Password hashing with bcryptjs
-- ✅ Input validation with express-validator
-- ✅ Protected admin routes
-- ✅ CORS enabled
-- ✅ Environment variables for sensitive data
+- ✅ **JWT Authentication** - Secure token-based auth
+- ✅ **Password Hashing** - bcryptjs encryption
+- ✅ **Input Validation** - Express-validator
+- ✅ **Protected Routes** - Middleware guards
+- ✅ **CORS Enabled** - Cross-origin support
+- ✅ **Environment Variables** - Sensitive data protection
+- ✅ **Role-Based Access** - Admin/User separation
 
-## 📝 Scripts
+---
 
-### Server Scripts
+## 📜 Available Scripts
+
+### 🖥️ Server Commands
+
 ```bash
 npm run dev      # Start development server with nodemon
 npm start        # Start production server
 ```
 
-### Client Scripts
+### 🎨 Client Commands
+
 ```bash
 npm run dev      # Start Vite dev server
 npm run build    # Build for production
@@ -170,46 +353,98 @@ npm run preview  # Preview production build
 npm run lint     # Run ESLint
 ```
 
-### Utility Scripts
+### 🛠️ Utility Scripts
+
 ```bash
 node createAdmin.js        # Create admin user
-node cleanupProducts.js    # Clean up placeholder images
+node cleanupProducts.js    # Remove placeholder images
 node addDummyProducts.js   # Add sample products
 ```
 
-## 🌟 Key Features Implemented
+---
 
-1. ✅ **Complete Authentication System**
-2. ✅ **Product CRUD Operations**
-3. ✅ **Image Upload & Management**
-4. ✅ **Wishlist Functionality**
-5. ✅ **Category Filtering**
-6. ✅ **Trending Products**
-7. ✅ **WhatsApp Integration**
-8. ✅ **Admin Dashboard**
-9. ✅ **Responsive Design**
-10. ✅ **Error Handling**
+## 📸 Screenshots
 
-## 📄 Documentation
+<div align="center">
 
-- `SETUP.md` - Detailed setup instructions
-- `LOGIN_CREDENTIALS.md` - Access credentials and URLs
-- `ERRORS_FIXED.md` - List of resolved issues
-- `FIXES_IMPLEMENTED.md` - Implemented features
-- `TODO.md` - Future improvements
+### 🏠 Homepage
+*Stunning hero section with luxury watch imagery*
 
-## 🤝 Contributing
+### 📊 Admin Dashboard
+*Comprehensive product management interface*
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+### ❤️ Wishlist
+*Save and manage favorite timepieces*
 
-## 📧 Contact
-
-For any inquiries, please use the WhatsApp integration feature in the application.
-
-## 📜 License
-
-This project is licensed under the MIT License.
+</div>
 
 ---
 
+## 🗺️ Roadmap
+
+- [x] ✅ Authentication system
+- [x] ✅ Product CRUD operations
+- [x] ✅ Wishlist functionality
+- [x] ✅ Admin dashboard
+- [x] ✅ WhatsApp integration
+- [ ] 🔄 Shopping cart
+- [ ] 🔄 Payment gateway integration
+- [ ] 🔄 Order management
+- [ ] 🔄 Email notifications
+- [ ] 🔄 Advanced analytics
+- [ ] 🔄 Multi-language support
+- [ ] 🔄 Dark/Light theme toggle
+
+---
+
+## 🤝 Contributing
+
+Contributions are always welcome! Here's how you can help:
+
+1. 🍴 Fork the repository
+2. 🌿 Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. 💾 Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. 📤 Push to the branch (`git push origin feature/AmazingFeature`)
+5. 🔀 Open a Pull Request
+
+---
+
+## 📝 License
+
+This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+
+---
+
+## 👨‍💻 Author
+
+**Ashiii2121**
+
+- GitHub: [@ashiii2121](https://github.com/ashiii2121)
+- Repository: [millenium](https://github.com/ashiii2121/millenium)
+
+---
+
+## 🙏 Acknowledgments
+
+- React team for the amazing framework
+- MongoDB for the robust database
+- Express.js for the lightweight backend
+- Lucide React for beautiful icons
+- All contributors and supporters
+
+---
+
+<div align="center">
+
+### ⭐ Star this repository if you find it helpful!
+
 **Built with ❤️ for luxury watch enthusiasts**
+
+[![GitHub stars](https://img.shields.io/github/stars/ashiii2121/millenium?style=social)](https://github.com/ashiii2121/millenium/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/ashiii2121/millenium?style=social)](https://github.com/ashiii2121/millenium/network/members)
+
+---
+
+*© 2025 Millionaire Watch. All rights reserved.*
+
+</div>
