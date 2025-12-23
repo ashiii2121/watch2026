@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import CategoryPage from './pages/CategoryPage';
+import ProductDetail from './pages/ProductDetail';
 import AdminLogin from './pages/AdminLogin';
 import Contact from './pages/Contact';
 import Wishlist from './pages/Wishlist';
@@ -42,6 +43,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/category/:categoryName" element={<CategoryPage />} />
+          <Route path="/product/:id" element={<ProductDetail />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/wishlist" element={<Wishlist />} />
           <Route path="/admin/login" element={<AdminLogin />} />

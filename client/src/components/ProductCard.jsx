@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Heart, MessageCircle } from 'lucide-react';
 import { sendWhatsAppEnquiry } from '../config/whatsapp';
 
 const ProductCard = ({ product }) => {
+    const navigate = useNavigate();
     const [isWishlisted, setIsWishlisted] = useState(false);
 
     // Check if product is in wishlist on component mount
@@ -35,12 +37,18 @@ const ProductCard = ({ product }) => {
     };
 
     // WhatsApp Enquiry
-    const handleWhatsAppEnquiry = () => {
+    const handleWhatsAppEnquiry = (e) => {
+        e.stopPropagation(); // Prevent card click event
         sendWhatsAppEnquiry(product);
     };
 
+    // Navigate to product detail page
+    const handleCardClick = () => {
+        navigate(`/product/${product._id}`);
+    };
+
     return (
-        <div className="product-card">
+        <div className="product-card" onClick={handleCardClick} style={{ cursor: 'pointer' }}>
             <img src={product.image} alt={product.name} className="product-image" />
             <div className="product-info">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -76,7 +84,7 @@ const ProductCard = ({ product }) => {
                     onClick={handleWhatsAppEnquiry}
                 >
                     <MessageCircle size={18} />
-                    Enquiry Now
+                    Shop Now
                 </button>
             </div>
         </div>
