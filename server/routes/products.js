@@ -24,6 +24,16 @@ router.get('/category/:category', async (req, res) => {
     }
 });
 
+// GET products by gender
+router.get('/gender/:gender', async (req, res) => {
+    try {
+        const products = await Product.find({ gender: req.params.gender });
+        res.json(products);
+    } catch (err) {
+        res.status(500).json({ message: err.message });
+    }
+});
+
 // GET trending products
 router.get('/trending', async (req, res) => {
     try {
@@ -60,6 +70,7 @@ router.post('/', [
     body('name').trim().isLength({ min: 3, max: 200 }).withMessage('Name must be 3-200 characters'),
     body('price').isFloat({ min: 0.01 }).withMessage('Price must be greater than 0'),
     body('category').isIn(['Richard Mille', 'Patek Philippe', 'Rolex']).withMessage('Invalid category'),
+    body('gender').isIn(['Male', 'Female']).withMessage('Invalid gender'),
     body('image').notEmpty().withMessage('Image is required'),
     body('description').optional().trim()
 ], async (req, res) => {
@@ -75,6 +86,7 @@ router.post('/', [
             price: req.body.price,
             image: req.body.image,
             category: req.body.category,
+            gender: req.body.gender,
             description: req.body.description,
             isTrending: req.body.isTrending || false
         });
@@ -92,7 +104,8 @@ router.put('/:id', [
     adminAuth,
     body('name').optional().trim().isLength({ min: 3, max: 200 }),
     body('price').optional().isFloat({ min: 0.01 }),
-    body('category').optional().isIn(['Richard Mille', 'Patek Philippe', 'Rolex'])
+    body('category').optional().isIn(['Richard Mille', 'Patek Philippe', 'Rolex']),
+    body('gender').optional().isIn(['Male', 'Female'])
 ], async (req, res) => {
     try {
         // Validate input

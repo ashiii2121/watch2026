@@ -11,6 +11,7 @@ const AdminEditProduct = () => {
         price: '',
         image: '',
         category: 'Richard Mille',
+        gender: 'Male',
         description: '',
         isTrending: false
     });
@@ -31,6 +32,7 @@ const AdminEditProduct = () => {
                 price: product.price,
                 image: product.image,
                 category: product.category,
+                gender: product.gender || 'Male',
                 description: product.description || '',
                 isTrending: product.isTrending
             });
@@ -141,7 +143,7 @@ const AdminEditProduct = () => {
                         />
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1.5rem' }}>
                         <div className="form-group">
                             <label>Price (AED)</label>
                             <input
@@ -159,6 +161,13 @@ const AdminEditProduct = () => {
                                 <option value="Richard Mille">Richard Mille</option>
                                 <option value="Patek Philippe">Patek Philippe</option>
                                 <option value="Rolex">Rolex</option>
+                            </select>
+                        </div>
+                        <div className="form-group">
+                            <label>Gender</label>
+                            <select name="gender" value={formData.gender} onChange={handleChange}>
+                                <option value="Male">Men's</option>
+                                <option value="Female">Women's</option>
                             </select>
                         </div>
                     </div>

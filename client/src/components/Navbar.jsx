@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Heart } from 'lucide-react';
+import { Heart, Github } from 'lucide-react';
 
 const Navbar = () => {
     const [wishlistCount, setWishlistCount] = useState(0);
@@ -33,10 +33,20 @@ const Navbar = () => {
                 <div className="nav-links">
                     <Link to="/" className="nav-link">Home</Link>
                     <Link to="/about" className="nav-link">About</Link>
+                    <Link to="/category/Male" className="nav-link">Men's</Link>
+                    <Link to="/category/Female" className="nav-link">Women's</Link>
                     <Link to="/category/all" className="nav-link">Collection</Link>
                     <Link to="/contact" className="nav-link">Contact</Link>
                 </div>
                 <div className="nav-icons">
+                    <a
+                        href="https://github.com/ashiii2121/millenium"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ display: 'inline-block', marginRight: '15px' }}
+                    >
+                        <Github className="nav-link" size={24} />
+                    </a>
                     <Link to="/wishlist" style={{ position: 'relative', display: 'inline-block' }}>
                         <Heart className="nav-link" size={24} />
                         {wishlistCount > 0 && (

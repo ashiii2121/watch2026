@@ -52,6 +52,30 @@ const Home = () => {
                 <div style={{ textAlign: 'center', marginBottom: '1rem' }}>
                     <h2 className="section-title">Our Collections</h2>
                 </div>
+
+                {/* Gender Categories */}
+                <div className="grid-3" style={{ marginBottom: '3rem' }}>
+                    <Link to="/category/Male" className="product-card" style={{ textDecoration: 'none', display: 'block', position: 'relative' }}>
+                        <div style={{ height: '200px', background: 'linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '8px' }}>
+                            <h3 style={{ color: 'var(--accent-gold)', fontSize: '1.5rem' }}>Men's Watches</h3>
+                        </div>
+                    </Link>
+                    <Link to="/category/Female" className="product-card" style={{ textDecoration: 'none', display: 'block', position: 'relative' }}>
+                        <div style={{ height: '200px', background: 'linear-gradient(135deg, #2d1a1a 0%, #3d2d2d 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '8px' }}>
+                            <h3 style={{ color: 'var(--accent-gold)', fontSize: '1.5rem' }}>Women's Watches</h3>
+                        </div>
+                    </Link>
+                    <Link to="/category/all" className="product-card" style={{ textDecoration: 'none', display: 'block', position: 'relative' }}>
+                        <div style={{ height: '200px', background: 'linear-gradient(135deg, #1a1a2d 0%, #2d2d3d 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '8px' }}>
+                            <h3 style={{ color: 'var(--accent-gold)', fontSize: '1.5rem' }}>All Collections</h3>
+                        </div>
+                    </Link>
+                </div>
+
+                {/* Brand Categories */}
+                <div style={{ textAlign: 'center', marginBottom: '1rem', marginTop: '3rem' }}>
+                    <h3 style={{ color: 'var(--text-light)', fontSize: '1.2rem' }}>Shop by Brand</h3>
+                </div>
                 <div className="grid-3">
                     {['Richard Mille', 'Patek Philippe', 'Rolex'].map(brand => (
                         <Link to={`/category/${brand}`} key={brand} className="product-card" style={{ textDecoration: 'none', display: 'block', position: 'relative' }}>
