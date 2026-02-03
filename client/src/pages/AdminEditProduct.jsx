@@ -13,11 +13,14 @@ const AdminEditProduct = () => {
         category: 'Richard Mille',
         gender: 'Male',
         description: '',
-        isTrending: false
+        isTrending: false,
+        colorVariants: []
     });
     const [imagePreview, setImagePreview] = useState(null);
     const [uploading, setUploading] = useState(false);
     const [loading, setLoading] = useState(true);
+    const [newVariant, setNewVariant] = useState({ color: '', colorCode: '', image: '' });
+    const [variantPreview, setVariantPreview] = useState(null);
 
     useEffect(() => {
         fetchProduct();
@@ -34,7 +37,8 @@ const AdminEditProduct = () => {
                 category: product.category,
                 gender: product.gender || 'Male',
                 description: product.description || '',
-                isTrending: product.isTrending
+                isTrending: product.isTrending,
+                colorVariants: product.colorVariants || []
             });
             setImagePreview(product.image);
             setLoading(false);
@@ -90,6 +94,47 @@ const AdminEditProduct = () => {
     const removeImage = () => {
         setFormData(prev => ({ ...prev, image: '' }));
         setImagePreview(null);
+    };
+
+    const handleVariantImageUpload = (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            if (!file.type.startsWith('image/')) {
+                alert('Please upload an image file');
+                return;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                alert('Image size should be less than 5MB');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                setNewVariant(prev => ({ ...prev, image: reader.result }));
+                setVariantPreview(reader.result);
+            };
+            reader.readAsDataURL(file);
+        }
+    };
+
+    const addColorVariant = () => {
+        if (!newVariant.color || !newVariant.image) {
+            alert('Please provide color name and image');
+            return;
+        }
+        setFormData(prev => ({
+            ...prev,
+            colorVariants: [...prev.colorVariants, { ...newVariant }]
+        }));
+        setNewVariant({ color: '', colorCode: '', image: '' });
+        setVariantPreview(null);
+    };
+
+    const removeColorVariant = (index) => {
+        setFormData(prev => ({
+            ...prev,
+            colorVariants: prev.colorVariants.filter((_, i) => i !== index)
+        }));
     };
 
     const handleSubmit = async (e) => {
@@ -263,6 +308,105 @@ const AdminEditProduct = () => {
                             rows="4"
                             placeholder="Enter detailed product description..."
                         ></textarea>
+                    </div>
+
+                    {/* Color Variants Section */}
+                    <div className="form-group" style={{ marginTop: '2rem', padding: '1.5rem', background: 'rgba(212, 175, 55, 0.05)', borderRadius: '12px', border: '1px solid rgba(212, 175, 55, 0.2)' }}>
+                        <h3 style={{ color: 'var(--accent-gold)', marginBottom: '1rem', fontSize: '1.1rem' }}>Color Variants (Optional)</h3>
+                        <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>Add different color options for this product</p>
+
+                        {/* Existing Variants */}
+                        {formData.colorVariants.length > 0 && (
+                            <div style={{ marginBottom: '1.5rem' }}>
+                                <h4 style={{ fontSize: '0.95rem', marginBottom: '1rem', color: 'var(--text-light)' }}>Added Colors:</h4>
+                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: '1rem' }}>
+                                    {formData.colorVariants.map((variant, index) => (
+                                        <div key={index} style={{ position: 'relative', background: 'rgba(0,0,0,0.3)', borderRadius: '8px', padding: '0.75rem', border: '1px solid rgba(255,255,255,0.1)' }}>
+                                            <img src={variant.image} alt={variant.color} style={{ width: '100%', height: '100px', objectFit: 'cover', borderRadius: '6px', marginBottom: '0.5rem' }} />
+                                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
+                                                {variant.colorCode && (
+                                                    <div style={{ width: '20px', height: '20px', borderRadius: '4px', backgroundColor: variant.colorCode, border: '1px solid rgba(255,255,255,0.3)' }}></div>
+                                                )}
+                                                <span style={{ fontSize: '0.85rem', color: 'var(--text-light)', fontWeight: '600' }}>{variant.color}</span>
+                                            </div>
+                                            <button
+                                                type="button"
+                                                onClick={() => removeColorVariant(index)}
+                                                style={{ position: 'absolute', top: '5px', right: '5px', background: 'rgba(255, 68, 68, 0.9)', border: 'none', borderRadius: '50%', width: '24px', height: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#fff' }}
+                                            >
+                                                <X size={14} />
+                                            </button>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Add New Variant */}
+                        <div style={{ background: 'rgba(0,0,0,0.2)', padding: '1.5rem', borderRadius: '8px' }}>
+                            <h4 style={{ fontSize: '0.95rem', marginBottom: '1rem', color: 'var(--text-light)' }}>Add New Color:</h4>
+                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
+                                <div>
+                                    <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem', color: 'var(--text-muted)' }}>Color Name *</label>
+                                    <input
+                                        type="text"
+                                        value={newVariant.color}
+                                        onChange={(e) => setNewVariant(prev => ({ ...prev, color: e.target.value }))}
+                                        placeholder="e.g. Rose Gold"
+                                        style={{ width: '100%', padding: '0.75rem', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px', color: 'var(--text-light)' }}
+                                    />
+                                </div>
+                                <div>
+                                    <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem', color: 'var(--text-muted)' }}>Color Code (Optional)</label>
+                                    <input
+                                        type="color"
+                                        value={newVariant.colorCode || '#cccccc'}
+                                        onChange={(e) => setNewVariant(prev => ({ ...prev, colorCode: e.target.value }))}
+                                        style={{ width: '100%', height: '42px', padding: '0.25rem', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px', cursor: 'pointer' }}
+                                    />
+                                </div>
+                            </div>
+
+                            {/* Variant Image Upload */}
+                            <div style={{ marginBottom: '1rem' }}>
+                                <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem', color: 'var(--text-muted)' }}>Color Image *</label>
+                                {!variantPreview ? (
+                                    <div style={{ border: '2px dashed rgba(255,255,255,0.2)', borderRadius: '8px', padding: '2rem', textAlign: 'center', cursor: 'pointer', background: 'rgba(255,255,255,0.02)' }}>
+                                        <input
+                                            type="file"
+                                            accept="image/*"
+                                            onChange={handleVariantImageUpload}
+                                            style={{ display: 'none' }}
+                                            id="variant-image-upload"
+                                        />
+                                        <label htmlFor="variant-image-upload" style={{ cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem' }}>
+                                            <Upload size={32} color="var(--accent-gold)" />
+                                            <p style={{ margin: 0, color: 'var(--text-light)', fontSize: '0.9rem' }}>Upload color image</p>
+                                        </label>
+                                    </div>
+                                ) : (
+                                    <div style={{ position: 'relative', borderRadius: '8px', overflow: 'hidden' }}>
+                                        <img src={variantPreview} alt="Variant preview" style={{ width: '100%', height: '150px', objectFit: 'cover' }} />
+                                        <button
+                                            type="button"
+                                            onClick={() => { setNewVariant(prev => ({ ...prev, image: '' })); setVariantPreview(null); }}
+                                            style={{ position: 'absolute', top: '5px', right: '5px', background: 'rgba(255, 68, 68, 0.9)', border: 'none', borderRadius: '50%', width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#fff' }}
+                                        >
+                                            <X size={16} />
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
+
+                            <button
+                                type="button"
+                                onClick={addColorVariant}
+                                className="btn"
+                                style={{ width: '100%', background: 'var(--accent-gold)', color: 'var(--bg-dark)', fontWeight: '600' }}
+                            >
+                                Add Color Variant
+                            </button>
+                        </div>
                     </div>
 
                     <div className="form-group">

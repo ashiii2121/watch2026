@@ -88,7 +88,8 @@ router.post('/', [
             category: req.body.category,
             gender: req.body.gender,
             description: req.body.description,
-            isTrending: req.body.isTrending || false
+            isTrending: req.body.isTrending || false,
+            colorVariants: req.body.colorVariants || []
         });
 
         const newProduct = await product.save();
@@ -114,9 +115,25 @@ router.put('/:id', [
             return res.status(400).json({ errors: errors.array() });
         }
 
+        // Build update object to include all fields
+        const updateData = {
+            name: req.body.name,
+            price: req.body.price,
+            image: req.body.image,
+            category: req.body.category,
+            gender: req.body.gender,
+            description: req.body.description,
+            isTrending: req.body.isTrending
+        };
+
+        // Include colorVariants if provided
+        if (req.body.colorVariants !== undefined) {
+            updateData.colorVariants = req.body.colorVariants;
+        }
+
         const updatedProduct = await Product.findByIdAndUpdate(
             req.params.id,
-            req.body,
+            updateData,
             { new: true, runValidators: true }
         );
 

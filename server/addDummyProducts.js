@@ -10,6 +10,7 @@ const dummyProducts = [
         name: 'Rolex Submariner Date',
         price: 45000,
         category: 'Rolex',
+        gender: 'Male',
         description: 'Iconic luxury diving watch with date function. Water-resistant to 300 meters with a unidirectional rotatable bezel.',
         image: dummyImage,
         isTrending: true
@@ -18,6 +19,7 @@ const dummyProducts = [
         name: 'Patek Philippe Nautilus',
         price: 85000,
         category: 'Patek Philippe',
+        gender: 'Female',
         description: 'Legendary sports watch with elegant design. Features automatic movement and date display.',
         image: dummyImage,
         isTrending: true
@@ -26,6 +28,7 @@ const dummyProducts = [
         name: 'Richard Mille RM 011',
         price: 150000,
         category: 'Richard Mille',
+        gender: 'Male',
         description: 'High-tech automatic flyback chronograph. Ultra-lightweight with exceptional precision.',
         image: dummyImage,
         isTrending: false
@@ -34,6 +37,7 @@ const dummyProducts = [
         name: 'Rolex Daytona',
         price: 38000,
         category: 'Rolex',
+        gender: 'Male',
         description: 'Professional chronograph designed for racing drivers. Tachymetric scale on the bezel.',
         image: dummyImage,
         isTrending: true
@@ -42,9 +46,37 @@ const dummyProducts = [
         name: 'Patek Philippe Calatrava',
         price: 32000,
         category: 'Patek Philippe',
+        gender: 'Female',
         description: 'Classic dress watch with timeless elegance. Manual winding movement with small seconds.',
         image: dummyImage,
         isTrending: false
+    },
+    {
+        name: 'Richard Mille RM 055',
+        price: 175000,
+        category: 'Richard Mille',
+        gender: 'Female',
+        description: 'Elegant ladies automatic watch with sapphire crystal. Combines luxury with cutting-edge technology.',
+        image: dummyImage,
+        isTrending: true
+    },
+    {
+        name: 'Rolex Lady-Datejust',
+        price: 28000,
+        category: 'Rolex',
+        gender: 'Female',
+        description: 'Classic ladies watch with date display. Features 18ct gold and diamond hour markers.',
+        image: dummyImage,
+        isTrending: false
+    },
+    {
+        name: 'Patek Philippe Aquanaut',
+        price: 52000,
+        category: 'Patek Philippe',
+        gender: 'Male',
+        description: 'Modern sports watch with embossed dial. Water-resistant with elegant rubber strap.',
+        image: dummyImage,
+        isTrending: true
     }
 ];
 

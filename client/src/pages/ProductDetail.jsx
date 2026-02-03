@@ -13,6 +13,8 @@ const ProductDetail = () => {
     const [error, setError] = useState(null);
     const [isWishlisted, setIsWishlisted] = useState(false);
     const [relatedProducts, setRelatedProducts] = useState([]);
+    const [selectedColor, setSelectedColor] = useState(null);
+    const [currentImage, setCurrentImage] = useState(null);
 
     useEffect(() => {
         fetchProduct();
@@ -24,6 +26,13 @@ const ProductDetail = () => {
             setLoading(true);
             const response = await axios.get(`http://localhost:5000/api/products/${id}`);
             setProduct(response.data);
+
+            // Set initial image and color
+            setCurrentImage(response.data.image);
+            if (response.data.colorVariants && response.data.colorVariants.length > 0) {
+                setSelectedColor(response.data.colorVariants[0].color);
+                setCurrentImage(response.data.colorVariants[0].image);
+            }
 
             // Check if product is in wishlist
             const wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
@@ -61,8 +70,13 @@ const ProductDetail = () => {
         window.dispatchEvent(new Event('wishlistUpdated'));
     };
 
+    const handleColorSelect = (color, image) => {
+        setSelectedColor(color);
+        setCurrentImage(image);
+    };
+
     const handleWhatsAppEnquiry = () => {
-        sendWhatsAppEnquiry(product);
+        sendWhatsAppEnquiry(product, selectedColor);
     };
 
     if (loading) {
@@ -108,7 +122,7 @@ const ProductDetail = () => {
             <div className="product-detail-content">
                 {/* Product Image */}
                 <div className="product-detail-image-container">
-                    <img src={product.image} alt={product.name} className="product-detail-image" />
+                    <img src={currentImage || product.image} alt={product.name} className="product-detail-image" />
                     <button
                         className={`wishlist-btn-detail ${isWishlisted ? 'wishlisted' : ''}`}
                         onClick={toggleWishlist}
@@ -127,6 +141,36 @@ const ProductDetail = () => {
                     <div className="product-category-badge">{product.category}</div>
                     <h1 className="product-detail-title">{product.name}</h1>
                     <div className="product-detail-price">AED {product.price.toLocaleString()}</div>
+
+                    {/* Color Selector */}
+                    {product.colorVariants && product.colorVariants.length > 0 && (
+                        <div className="color-selector">
+                            <h3>Available Colors:</h3>
+                            <div className="color-options">
+                                {product.colorVariants.map((variant, index) => (
+                                    <button
+                                        key={index}
+                                        className={`color-option ${selectedColor === variant.color ? 'selected' : ''}`}
+                                        onClick={() => handleColorSelect(variant.color, variant.image)}
+                                        title={variant.color}
+                                    >
+                                        <img
+                                            src={variant.image}
+                                            alt={variant.color}
+                                            className="color-option-image"
+                                        />
+                                        <span className="color-name">{variant.color}</span>
+                                        {variant.colorCode && (
+                                            <span
+                                                className="color-dot"
+                                                style={{ backgroundColor: variant.colorCode }}
+                                            ></span>
+                                        )}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    )}
 
                     {product.description && (
                         <div className="product-description">

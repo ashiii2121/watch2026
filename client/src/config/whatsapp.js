@@ -12,18 +12,25 @@ export const WHATSAPP_CONFIG = {
     phoneNumber: '1234567890', // TODO: Replace with your actual WhatsApp number
 
     // Default message template
-    messageTemplate: (product) => `Hello! I'm interested in this luxury watch:
+    messageTemplate: (product, selectedColor = null) => {
+        let message = `Hello! I'm interested in this luxury watch:
 
 *${product.name}*
 Category: ${product.category}
-Price: AED ${product.price.toLocaleString()}
+Price: AED ${product.price.toLocaleString()}`;
 
-I would like to know more details about this product.`
+        if (selectedColor) {
+            message += `\nColor: ${selectedColor}`;
+        }
+
+        message += `\n\nI would like to know more details about this product.`;
+        return message;
+    }
 };
 
 // Helper function to send WhatsApp message
-export const sendWhatsAppEnquiry = (product) => {
-    const message = WHATSAPP_CONFIG.messageTemplate(product);
+export const sendWhatsAppEnquiry = (product, selectedColor = null) => {
+    const message = WHATSAPP_CONFIG.messageTemplate(product, selectedColor);
     const encodedMessage = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/${WHATSAPP_CONFIG.phoneNumber}?text=${encodedMessage}`;
     window.open(whatsappUrl, '_blank');

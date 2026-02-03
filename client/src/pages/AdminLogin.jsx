@@ -56,6 +56,7 @@ const AdminLogin = () => {
                             type="text"
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
+                            autoComplete="username"
                             required
                             disabled={loading}
                         />
@@ -66,6 +67,7 @@ const AdminLogin = () => {
                             type="password"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
+                            autoComplete="current-password"
                             required
                             disabled={loading}
                         />
